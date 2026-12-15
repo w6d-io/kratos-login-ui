@@ -9,6 +9,7 @@ import { Loading } from '@/components/Loading'
 import { FlowCard } from '@/components/flow/FlowCard'
 import { CopyButton } from '@/components/flow/Parts'
 import { describeFlowError, describeOAuthError } from '@/components/flow/flow-error'
+import { COOKIES_BLOCKED_ID } from '@/lib/csrf-cookies'
 import { Icons } from '@/components/ui/Icons'
 
 function ErrorPageContent() {
@@ -27,6 +28,12 @@ function ErrorPageContent() {
     if (oauthError) return
     if (!errorId) {
       setError({ id: 'unknown', error: { message: 'Unknown error occurred' } } as FlowError)
+      setLoading(false)
+      return
+    }
+    // Set by src/proxy.ts, not a Kratos error: nothing to fetch.
+    if (errorId === COOKIES_BLOCKED_ID) {
+      setError({ id: errorId, error: { id: errorId } } as FlowError)
       setLoading(false)
       return
     }

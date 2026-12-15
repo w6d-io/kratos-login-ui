@@ -26,6 +26,14 @@ export function describeFlowError(e: RawFlowError | null | undefined): FriendlyE
   const code = e?.code
   const text = `${e?.reason ?? ''} ${e?.message ?? ''}`.toLowerCase()
 
+  if (id === 'browser_cookies_blocked') {
+    return {
+      tone: 'warn',
+      title: 'Your browser blocked the sign-in cookies',
+      body: 'Signing in needs cookies for this site. Allow cookies for this page (or turn off the blocker or strict privacy mode for it), then start again. Another browser works too.',
+      action: 'restart',
+    }
+  }
   if (id === 'security_csrf_violation' || /csrf|anti-csrf/.test(text)) {
     return {
       tone: 'warn',
